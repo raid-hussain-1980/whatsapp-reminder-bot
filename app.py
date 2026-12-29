@@ -19,6 +19,16 @@ def send(to, text):
         headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"},
         json={"messaging_product": "whatsapp", "to": to, "type": "text", "text": {"body": text}}, timeout=20)
 
+
+@app.route("/privacy")
+def privacy():
+    return """<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<title>سياسة الخصوصية</title>
+<h1>سياسة الخصوصية لروبوت التذكير بالواجبات</h1>
+<p>يستخدم هذا الروبوت رقم هاتف المستخدم وبيانات الواجبات التي يدخلها بنفسه لغرض إرسال تذكيرات بمواعيد التسليم فقط.</p>
+<p>لا تباع البيانات ولا تشارك مع أي طرف ثالث، وتستخدم فقط لتشغيل خدمة التذكير.</p>
+<p>لطلب حذف البيانات تواصل مع إدارة الروبوت عبر رقم الواتساب الخاص بالخدمة.</p></html>""", 200
+
 @app.route("/webhook", methods=["GET"])
 def verify():
     if request.args.get("hub.verify_token") == VERIFY:
